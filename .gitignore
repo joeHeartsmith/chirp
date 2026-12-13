@@ -1,0 +1,13 @@
+# Nano temporary and backup files
+*.swp
+*~
+.*.swp
+.nano/
+
+# macOS Finder files
+.DS_Store
+._.DS_Store
+
+# Xcode project files
+*.xcodeproj/
+
