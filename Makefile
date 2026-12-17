@@ -5,6 +5,7 @@ HOST_LINUX := linux
 HOST_WIN11 := win11
 HOST_OBSD := obsd
 HOST_FBSD := fbsd
+HOST_IOS := ios
 
 start-linux:
 	-@utmctl start "Debian 13" > /dev/null 2>&1 || true
@@ -46,4 +47,7 @@ test-obsd: start-obsd
 test-fbsd: start-fbsd
 	@$(REMOTE)$(HOST_FBSD) "uname -a"
 
-test-all: test-windows test-linux test-obsd test-fbsd
+test-ios:
+	@$(REMOTE)$(HOST_IOS) "guestshell run uname -a"
+
+test-all: test-windows test-linux test-obsd test-fbsd test-ios
